@@ -22,10 +22,11 @@ const PATH = {
 } as const
 
 const publicRoutes: RouteObject[] = [
-  { path: PATH.ADIDAS, element: (<Adidas/>) },
-  { path: PATH.PUMA, element: (<Puma/>) },
-  { path: PATH.ABIBAS, element: (<Abibas/>) },
-  { path: PATH.PRICES, element: (<Prices/>) },
+  { path: '/', element: <Navigate to={PATH.ADIDAS}/> },
+  { path: PATH.ADIDAS, element: <Adidas/> },
+  { path: PATH.PUMA, element: <Puma/> },
+  { path: PATH.ABIBAS, element: <Abibas/> },
+  { path: PATH.PRICES, element: <Prices/> },
   { path: PATH.MODEL, element: <Model/> },
   { path: PATH.ERROR, element: <Error404/> },
   { path: PATH.LOGIN, element: <Login/> },

@@ -1,5 +1,5 @@
 import styles from "./components/Site.module.css";
-import {NavLink, Outlet} from 'react-router-dom';
+import {Link, NavLink, Outlet, useNavigate} from 'react-router-dom';
 import {S} from './components/pages/_styles';
 
 const PATH = {
@@ -11,6 +11,11 @@ const PATH = {
 } as const
 
 export const App = () => {
+    const navigate = useNavigate()
+    const navigateHandler = () => {
+        navigate(-1)
+    }
+
     return (
         <div>
             <div className={styles.header}><h1>HEADER</h1></div>
@@ -23,6 +28,10 @@ export const App = () => {
                     <S.NavWrapper><NavLink to={PATH.PROTECTED}>Protected page</NavLink></S.NavWrapper>
                 </div>
                 <div className={styles.content}>
+                    <div className={styles.HorizontalNavigation}>
+                        <Link to='/adidas' className={styles.LinkLikeButton}>ГЛАВНАЯ СТРАНИЦА(ADIDAS)</Link>
+                        <button onClick={navigateHandler} className={styles.ButtonLikeLink}>НАЗАД</button>
+                    </div>
                     <Outlet/>
                     {/*<Routes>*/}
                     {/*    <Route path={'/'} element={<Navigate to={PATH.PAGE1}/>}/>*/}
